@@ -72,6 +72,7 @@ En un uso real habría que automatizar la descarga y reentrenar periódicamente,
 | Archivo o carpeta | Contenido |
 |---|---|
 | `EDA_vaca_muerta.ipynb` | Análisis exploratorio y construcción de la tabla por pozo |
+| `mapa_pozos.html` | Mapa interactivo de los pozos (lo genera el EDA): color por producción por metro y ficha de cada pozo al hacer clic |
 | `02_baselines.ipynb` | Partición y baselines (mediana, log-log, curva tipo): resultados y dónde se equivocan |
 | `03_seleccion_modelos.ipynb` | Selección de modelos: 5 modelos × 5 grupos de features, validación anidada con tuneo, estrategias contra el drift, piso de error, la caída desde 2023 y las ideas probadas después |
 | `04_modelo_final.ipynb` | Rango P10-P90, análisis de errores, SHAP y evaluación en el test |
