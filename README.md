@@ -17,7 +17,12 @@ Pozos fracturados desde el 23/11/2024 (331 pozos). El test se evaluó una sola v
 | Brecha cerrada en el top 30% | 53,9% | 64,6% |
 | Cobertura del rango P10-P90 | 71% | 82% |
 
-El detalle, con la interpretación de cada resultado, está en `04_modelo_final.ipynb`.
+- **RMSE en log:** error típico en escala logarítmica, equivale a un error relativo (0,40 ≈ un factor de 1,5 hacia arriba o hacia abajo).
+- **Sesgo % mediano:** positivo si tiende a sobreestimar, que es el error más caro (perforar un pozo que no paga).
+- **Brecha cerrada en el top 30%:** si se perfora el 30% de los pozos mejor rankeados, qué parte de la distancia entre elegir al azar (0%) y elegir perfecto (100%) recorre el modelo.
+- **Cobertura P10-P90:** porcentaje de pozos cuya producción real cae dentro del rango (lo ideal es ~80%).
+
+El modelo tiene menos error y casi no tiene sesgo, mientras que la curva tipo sobreestima 12%. En este período la curva tipo ordenó mejor los pozos, algo que en la validación pasó solo en 1 de los 5 años, y su rango cubre más porque es más ancho. El detalle está en `04_modelo_final.ipynb`.
 
 ## Modelo final
 

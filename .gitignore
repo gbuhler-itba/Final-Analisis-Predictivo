@@ -4,12 +4,6 @@ __pycache__/
 .ipynb_checkpoints/
 catboost_info/
 .DS_Store
-.claude/
 
 # Datos crudos sin comprimir (el repo usa la copia comprimida de data/raw)
 /*.csv
-
-# Notas de trabajo y análisis preliminares
-ESTADO_HANDOFF.md
-factibilidad/
-docs/

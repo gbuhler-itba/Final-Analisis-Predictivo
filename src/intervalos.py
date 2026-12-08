@@ -1,14 +1,16 @@
 """
 Intervalos P10 / P50 / P90 para el modelo final.
 
-Dos métodos, comparados con la ventana expansiva:
+Tres métodos, comparados con la ventana expansiva:
   - Residuos: P50 del modelo final más los percentiles 10 y 90 de sus errores fuera de muestra
     en los últimos años del train (cada año predicho con un modelo entrenado con los anteriores).
     El ancho es el mismo para todos los pozos.
+  - Residuos por grupo (el elegido): lo mismo, con percentiles separados para operadoras
+    grandes y chicas.
   - Cuantiles: P50 del modelo final y dos CatBoost con pérdida cuantílica (alpha 0,1 y 0,9).
     El ancho cambia por pozo.
 
-Uso (guarda resultados/intervalos.csv):
+Uso (guarda en resultados/ intervalos.csv, intervalos_por_grupo.csv y validacion_predicciones.csv):
     python src/intervalos.py
 """
 from __future__ import annotations

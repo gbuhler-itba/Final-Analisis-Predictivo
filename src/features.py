@@ -124,33 +124,46 @@ def preparar_padron(pozos: pd.DataFrame) -> pd.DataFrame:
     return pz.drop(columns="geojson")
 
 
-def calcular_target(produccion: pd.DataFrame) -> tuple[pd.DataFrame, int]:
-    """
-    Acumuladas de los primeros 12 meses por pozo.
-
-    Devuelve una tabla indexada por idpozo con pet12, gas12, t0 (primer mes con petróleo
-    o gas), pet3 (petróleo de los primeros MESES_INICIALES meses) y fecha_pet3 (fecha en que
-    quedó cargado el último de esos meses), y el último mes con datos de producción.
-    """
-    primera_carga = produccion.groupby(["idpozo", "anio", "mes"]).fechaingreso.min().rename("primera_carga")
+def _produccion_mensual(produccion: pd.DataFrame) -> tuple[pd.DataFrame, int]:
+    """Una fila por pozo-mes con el mes absoluto (t) y el primer mes con producción (t0)."""
     # Cada pozo-mes puede tener rectificaciones: queda la última
-    prod = produccion.sort_values("fechaingreso").drop_duplicates(["idpozo", "anio", "mes"], keep="last")
-    prod = prod.join(primera_carga, on=["idpozo", "anio", "mes"])
+    prod = produccion.sort_values("fechaingreso").drop_duplicates(["idpozo", "anio", "mes"], keep="last").copy()
     prod["t"] = _mes_absoluto(prod.anio, prod.mes)
     for c in ["prod_pet", "prod_gas"]:
         prod[c] = prod[c].clip(lower=0)
     t_max = int(prod.t.max())
-
     activos = prod[(prod.prod_pet > 0) | (prod.prod_gas > 0)]
     t0 = activos.groupby("idpozo").t.min().rename("t0")
-    prod = prod.join(t0, on="idpozo", how="inner")
+    return prod.join(t0, on="idpozo", how="inner"), t_max
+
+
+def calcular_target(produccion: pd.DataFrame) -> tuple[pd.DataFrame, int]:
+    """
+    Acumuladas de los primeros 12 meses por pozo.
+
+    Devuelve una tabla indexada por idpozo con pet12, gas12 y t0 (primer mes con petróleo
+    o gas), y el último mes con datos de producción.
+    """
+    prod, t_max = _produccion_mensual(produccion)
     mes_vida = prod.t - prod.t0 + 1
     ventana = prod[(mes_vida >= 1) & (mes_vida <= VENTANA)]
-    target = ventana.groupby("idpozo").agg(pet12=("prod_pet", "sum"), gas12=("prod_gas", "sum")).join(t0)
-    inicial = ventana[ventana.t - ventana.t0 < MESES_INICIALES]
-    target["pet3"] = inicial.groupby("idpozo").prod_pet.sum()
-    target["fecha_pet3"] = pd.to_datetime(inicial.groupby("idpozo").primera_carga.max())
-    return target, t_max
+    target = ventana.groupby("idpozo").agg(pet12=("prod_pet", "sum"), gas12=("prod_gas", "sum"))
+    return target.join(prod.groupby("idpozo").t0.first()), t_max
+
+
+def calcular_produccion_temprana(produccion: pd.DataFrame) -> pd.DataFrame:
+    """
+    Producción temprana por pozo, para las features de pozos recientes (no las usa el modelo final).
+
+    pet3: petróleo de los primeros MESES_INICIALES meses. fecha_pet3: fecha en que quedó
+    cargado por primera vez el último de esos meses (desde ahí se conoce).
+    """
+    primera_carga = produccion.groupby(["idpozo", "anio", "mes"]).fechaingreso.min().rename("primera_carga")
+    prod, _ = _produccion_mensual(produccion)
+    prod = prod.join(primera_carga, on=["idpozo", "anio", "mes"])
+    inicial = prod[(prod.t >= prod.t0) & (prod.t - prod.t0 < MESES_INICIALES)]
+    return pd.DataFrame({"pet3": inicial.groupby("idpozo").prod_pet.sum(),
+                         "fecha_pet3": pd.to_datetime(inicial.groupby("idpozo").primera_carga.max())})
 
 
 # --------------------------------------------------------------------------- cruce y filtros
@@ -277,14 +290,14 @@ def agregar_tendencia_cuenca(df: pd.DataFrame, recientes: pd.DataFrame) -> pd.Da
 
 # --------------------------------------------------------------------------- pipeline
 
-def _tabla_diseno(carpeta: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Pozos con target y features de diseño, y los pozos recientes sin target."""
+def _tabla_diseno(carpeta: Path) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    """Pozos con target y features de diseño, los pozos recientes sin target y la producción cruda."""
     fractura, pozos, produccion = cargar_fuentes(carpeta)
     fr = preparar_fractura(fractura)
     pz = preparar_padron(pozos)
     target, t_max = calcular_target(produccion)
     df, recientes = cruzar_y_filtrar(fr, pz, target, t_max)
-    return agregar_features_diseno(df), recientes
+    return agregar_features_diseno(df), recientes, produccion
 
 
 def _ordenar(df: pd.DataFrame) -> pd.DataFrame:
@@ -293,7 +306,7 @@ def _ordenar(df: pd.DataFrame) -> pd.DataFrame:
 
 def construir_tabla_modelo(carpeta: Path = RAIZ) -> pd.DataFrame:
     """Tabla por pozo con solo lo que usa el modelo final (diseño, ubicación y target)."""
-    df, _ = _tabla_diseno(carpeta)
+    df, _, _ = _tabla_diseno(carpeta)
     return _ordenar(df)[COLUMNAS_MODELO]
 
 
@@ -302,7 +315,9 @@ def construir_tabla(carpeta: Path = RAIZ) -> pd.DataFrame:
     Tabla por pozo completa: suma las features de vecinos y de producción temprana reciente,
     que se probaron en la selección de modelos y el modelo final no usa.
     """
-    df, recientes = _tabla_diseno(carpeta)
+    df, recientes, produccion = _tabla_diseno(carpeta)
+    temprana = calcular_produccion_temprana(produccion)
+    df, recientes = df.join(temprana, on="idpozo"), recientes.join(temprana, on="idpozo")
     df = agregar_features_vecinos(df, recientes)
     df = agregar_tendencia_cuenca(df, recientes)
     return _ordenar(df)[COLUMNAS]

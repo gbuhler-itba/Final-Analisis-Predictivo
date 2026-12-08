@@ -10,7 +10,12 @@ anteriores, y la configuración elegida se evalúa una sola vez en el año de ex
 El promedio de los exámenes compara los modelos de forma justa: ningún año se usa a la vez
 para tunear y para evaluar.
 
-Uso (guarda los resultados en resultados/):
+Ronda 3: estrategias contra la sobreestimación por drift con el modelo elegido.
+
+Ronda 4: features de producción temprana de pozos recientes (vecinos y toda la cuenca) sobre
+el modelo elegido.
+
+Uso (guarda los resultados en resultados/; con argumentos corre solo esas rondas, por ejemplo 3 4):
     python src/seleccion.py
 """
 from __future__ import annotations
