@@ -1,0 +1,151 @@
+grupo,variante,anio,rmse_log
+1. Producción temprana reciente,base,2020,0.2885
+1. Producción temprana reciente,base,2021,0.3055
+1. Producción temprana reciente,base,2022,0.3666
+1. Producción temprana reciente,base,2023,0.4137
+1. Producción temprana reciente,base,2024,0.3946
+1. Producción temprana reciente,vecinos recientes a 3 km,2020,0.2924
+1. Producción temprana reciente,vecinos recientes a 3 km,2021,0.3184
+1. Producción temprana reciente,vecinos recientes a 3 km,2022,0.3779
+1. Producción temprana reciente,vecinos recientes a 3 km,2023,0.4196
+1. Producción temprana reciente,vecinos recientes a 3 km,2024,0.406
+1. Producción temprana reciente,tendencia de la cuenca,2020,0.2949
+1. Producción temprana reciente,tendencia de la cuenca,2021,0.3034
+1. Producción temprana reciente,tendencia de la cuenca,2022,0.3663
+1. Producción temprana reciente,tendencia de la cuenca,2023,0.4109
+1. Producción temprana reciente,tendencia de la cuenca,2024,0.399
+1. Producción temprana reciente,ambas,2020,0.2748
+1. Producción temprana reciente,ambas,2021,0.3291
+1. Producción temprana reciente,ambas,2022,0.3764
+1. Producción temprana reciente,ambas,2023,0.4149
+1. Producción temprana reciente,ambas,2024,0.4036
+"2. Versión relativa, 3 meses",base,2020,0.289
+"2. Versión relativa, 3 meses",base,2021,0.3112
+"2. Versión relativa, 3 meses",base,2022,0.3672
+"2. Versión relativa, 3 meses",base,2023,0.4177
+"2. Versión relativa, 3 meses",base,2024,0.394
+"2. Versión relativa, 3 meses",residuo de vecinos recientes,2020,0.2819
+"2. Versión relativa, 3 meses",residuo de vecinos recientes,2021,0.3435
+"2. Versión relativa, 3 meses",residuo de vecinos recientes,2022,0.3799
+"2. Versión relativa, 3 meses",residuo de vecinos recientes,2023,0.4198
+"2. Versión relativa, 3 meses",residuo de vecinos recientes,2024,0.4053
+"2. Versión relativa, 3 meses",residuo de la cuenca,2020,0.3031
+"2. Versión relativa, 3 meses",residuo de la cuenca,2021,0.3966
+"2. Versión relativa, 3 meses",residuo de la cuenca,2022,0.3748
+"2. Versión relativa, 3 meses",residuo de la cuenca,2023,0.4071
+"2. Versión relativa, 3 meses",residuo de la cuenca,2024,0.3977
+"2. Versión relativa, 3 meses",ambos residuos,2020,0.2871
+"2. Versión relativa, 3 meses",ambos residuos,2021,0.4627
+"2. Versión relativa, 3 meses",ambos residuos,2022,0.3817
+"2. Versión relativa, 3 meses",ambos residuos,2023,0.4154
+"2. Versión relativa, 3 meses",ambos residuos,2024,0.4099
+"2. Versión relativa, 3 meses",corrección por residuo de la cuenca,2020,0.2897
+"2. Versión relativa, 3 meses",corrección por residuo de la cuenca,2021,0.306
+"2. Versión relativa, 3 meses",corrección por residuo de la cuenca,2022,0.3675
+"2. Versión relativa, 3 meses",corrección por residuo de la cuenca,2023,0.4087
+"2. Versión relativa, 3 meses",corrección por residuo de la cuenca,2024,0.4042
+"3. Versión relativa, 6 meses",base,2020,0.289
+"3. Versión relativa, 6 meses",base,2021,0.3112
+"3. Versión relativa, 6 meses",base,2022,0.3672
+"3. Versión relativa, 6 meses",base,2023,0.4177
+"3. Versión relativa, 6 meses",base,2024,0.394
+"3. Versión relativa, 6 meses",residuo de vecinos recientes,2020,0.2982
+"3. Versión relativa, 6 meses",residuo de vecinos recientes,2021,0.3353
+"3. Versión relativa, 6 meses",residuo de vecinos recientes,2022,0.3665
+"3. Versión relativa, 6 meses",residuo de vecinos recientes,2023,0.4197
+"3. Versión relativa, 6 meses",residuo de vecinos recientes,2024,0.395
+"3. Versión relativa, 6 meses",residuo de la cuenca,2020,0.2827
+"3. Versión relativa, 6 meses",residuo de la cuenca,2021,0.3181
+"3. Versión relativa, 6 meses",residuo de la cuenca,2022,0.3721
+"3. Versión relativa, 6 meses",residuo de la cuenca,2023,0.4217
+"3. Versión relativa, 6 meses",residuo de la cuenca,2024,0.388
+"3. Versión relativa, 6 meses",ambos residuos,2020,0.2892
+"3. Versión relativa, 6 meses",ambos residuos,2021,0.3454
+"3. Versión relativa, 6 meses",ambos residuos,2022,0.3651
+"3. Versión relativa, 6 meses",ambos residuos,2023,0.424
+"3. Versión relativa, 6 meses",ambos residuos,2024,0.3926
+"3. Versión relativa, 6 meses",corrección por residuo de la cuenca,2020,0.2879
+"3. Versión relativa, 6 meses",corrección por residuo de la cuenca,2021,0.3098
+"3. Versión relativa, 6 meses",corrección por residuo de la cuenca,2022,0.3694
+"3. Versión relativa, 6 meses",corrección por residuo de la cuenca,2023,0.4182
+"3. Versión relativa, 6 meses",corrección por residuo de la cuenca,2024,0.3939
+4. Target por metro,base,2020,0.289
+4. Target por metro,base,2021,0.311
+4. Target por metro,base,2022,0.367
+4. Target por metro,base,2023,0.418
+4. Target por metro,base,2024,0.394
+4. Target por metro,log(pet12 / rama),2020,0.298
+4. Target por metro,log(pet12 / rama),2021,0.285
+4. Target por metro,log(pet12 / rama),2022,0.364
+4. Target por metro,log(pet12 / rama),2023,0.409
+4. Target por metro,log(pet12 / rama),2024,0.403
+5. Ensamble,base,2020,0.288
+5. Ensamble,base,2021,0.31
+5. Ensamble,base,2022,0.367
+5. Ensamble,base,2023,0.417
+5. Ensamble,base,2024,0.394
+5. Ensamble,CatBoost + XGBoost + Ridge,2020,0.287
+5. Ensamble,CatBoost + XGBoost + Ridge,2021,0.283
+5. Ensamble,CatBoost + XGBoost + Ridge,2022,0.36
+5. Ensamble,CatBoost + XGBoost + Ridge,2023,0.417
+5. Ensamble,CatBoost + XGBoost + Ridge,2024,0.393
+6. Última búsqueda,base,2020,0.289
+6. Última búsqueda,base,2021,0.311
+6. Última búsqueda,base,2022,0.367
+6. Última búsqueda,base,2023,0.418
+6. Última búsqueda,base,2024,0.394
+6. Última búsqueda,pozos del pad (planificados),2020,0.2836
+6. Última búsqueda,pozos del pad (planificados),2021,0.3006
+6. Última búsqueda,pozos del pad (planificados),2022,0.3679
+6. Última búsqueda,pozos del pad (planificados),2023,0.4362
+6. Última búsqueda,pozos del pad (planificados),2024,0.3928
+6. Última búsqueda,pozos del pad (hasta la fecha),2020,0.2859
+6. Última búsqueda,pozos del pad (hasta la fecha),2021,0.2975
+6. Última búsqueda,pozos del pad (hasta la fecha),2022,0.3661
+6. Última búsqueda,pozos del pad (hasta la fecha),2023,0.4286
+6. Última búsqueda,pozos del pad (hasta la fecha),2024,0.3959
+6. Última búsqueda,pozos del pad + orden de fractura,2020,0.2747
+6. Última búsqueda,pozos del pad + orden de fractura,2021,0.3041
+6. Última búsqueda,pozos del pad + orden de fractura,2022,0.3709
+6. Última búsqueda,pozos del pad + orden de fractura,2023,0.4397
+6. Última búsqueda,pozos del pad + orden de fractura,2024,0.3942
+6. Última búsqueda,monótona en rama,2020,0.3815
+6. Última búsqueda,monótona en rama,2021,0.3799
+6. Última búsqueda,monótona en rama,2022,0.3735
+6. Última búsqueda,monótona en rama,2023,0.368
+6. Última búsqueda,monótona en rama,2024,0.3799
+6. Última búsqueda,monótona en rama y arena,2020,0.3737
+6. Última búsqueda,monótona en rama y arena,2021,0.3707
+6. Última búsqueda,monótona en rama y arena,2022,0.37
+6. Última búsqueda,monótona en rama y arena,2023,0.3736
+6. Última búsqueda,monótona en rama y arena,2024,0.3792
+6. Última búsqueda,ratios de diseño,2020,0.2866
+6. Última búsqueda,ratios de diseño,2021,0.3139
+6. Última búsqueda,ratios de diseño,2022,0.3691
+6. Última búsqueda,ratios de diseño,2023,0.4153
+6. Última búsqueda,ratios de diseño,2024,0.3994
+6. Última búsqueda,suavizado espacial de residuos,2020,0.2781
+6. Última búsqueda,suavizado espacial de residuos,2021,0.3472
+6. Última búsqueda,suavizado espacial de residuos,2022,0.3679
+6. Última búsqueda,suavizado espacial de residuos,2023,0.4221
+6. Última búsqueda,suavizado espacial de residuos,2024,0.3927
+6. Última búsqueda,pérdida Huber (delta 1),2020,0.287
+6. Última búsqueda,pérdida Huber (delta 1),2021,0.318
+6. Última búsqueda,pérdida Huber (delta 1),2022,0.37
+6. Última búsqueda,pérdida Huber (delta 1),2023,0.428
+6. Última búsqueda,pérdida Huber (delta 1),2024,0.395
+6. Última búsqueda,"pérdida Huber (delta 0,5)",2020,0.295
+6. Última búsqueda,"pérdida Huber (delta 0,5)",2021,0.299
+6. Última búsqueda,"pérdida Huber (delta 0,5)",2022,0.373
+6. Última búsqueda,"pérdida Huber (delta 0,5)",2023,0.435
+6. Última búsqueda,"pérdida Huber (delta 0,5)",2024,0.396
+6. Última búsqueda,"pérdida Huber (delta 0,3)",2020,0.279
+6. Última búsqueda,"pérdida Huber (delta 0,3)",2021,0.304
+6. Última búsqueda,"pérdida Huber (delta 0,3)",2022,0.376
+6. Última búsqueda,"pérdida Huber (delta 0,3)",2023,0.443
+6. Última búsqueda,"pérdida Huber (delta 0,3)",2024,0.402
+6. Última búsqueda,pérdida MAE,2020,0.323
+6. Última búsqueda,pérdida MAE,2021,0.333
+6. Última búsqueda,pérdida MAE,2022,0.374
+6. Última búsqueda,pérdida MAE,2023,0.438
+6. Última búsqueda,pérdida MAE,2024,0.415
