@@ -347,7 +347,7 @@ body.en-portada #guia{opacity:0;transform:translateY(20px)}
     <div class="card rev d2"><h3>Cuánto mueve cada variable la predicción</h3><svg id="shap" viewBox="0 0 760 300" style="width:100%;height:auto"></svg>
       <p class="fuente">Valor SHAP absoluto medio, en log, sobre el entrenamiento.</p></div>
     <div class="grid">
-      <div class="card rev d3"><h3>Lo que aprendió</h3><p class="chico">Rama: del quintil más corto al más largo la predicción va de −0,40 a +0,25 (rendimientos decrecientes). Más arena y agua por metro la suben; etapas de más de 78 m la bajan.</p></div>
+      <div class="card rev d3"><h3>Lo que aprendió</h3><p class="chico">Lo que más pesa es el <b>largo de rama</b>. Solo por el largo, el modelo le asigna a un pozo de unos 3.200 m <b>casi el doble de petróleo</b> que a uno de 1.400 m. La rama es 2,2 veces más larga pero el petróleo estimado es 1,9 veces más: cada metro suma, pero cada vez menos.</p></div>
       <div class="card rev d4" style="border-left:5px solid var(--ambar)"><h3>Predice, no explica</h3><p class="chico">Cada operadora elige el diseño según su zona y su experiencia. El modelo aprende asociaciones: no dice cuánto ganaría un pozo si se le cambia el diseño.</p></div>
       <div class="card rev d5"><h3>El rango</h3><p class="chico">Percentiles 10 y 90 de los errores fuera de muestra del entrenamiento, por separado para operadoras grandes (YPF, Vista, Shell, PAE) y chicas.</p></div>
     </div>
