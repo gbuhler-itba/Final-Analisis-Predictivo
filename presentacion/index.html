@@ -192,7 +192,7 @@ body.en-portada #guia{opacity:0;transform:translateY(20px)}
   <div class="txt">
     <div class="kicker rev">Análisis Predictivo · ITBA · Examen final</div>
     <h1 class="rev d1">Cuánto petróleo va a dar un pozo, <b>antes de fracturarlo</b></h1>
-    <p class="rev d2" style="font-size:1.2em">Un modelo entrenado con <b>1.645 pozos</b> de Vaca Muerta estima la producción del primer año con un error típico de <b>24%</b>, sin sesgo, y con un rango pesimista y optimista.</p>
+    <p class="rev d2" style="font-size:1.2em">Un modelo entrenado con <b>1.645 pozos</b> de Vaca Muerta estima la producción del primer año con un error típico de <b>24%</b>, con poco sesgo y con un rango pesimista y optimista.</p>
     <p class="rev d3 chico">Gonzalo Buhler · 14/12/2026</p>
   </div>
   <div class="ayuda">↓ rueda o flechas para avanzar</div>
@@ -358,7 +358,7 @@ body.en-portada #guia{opacity:0;transform:translateY(20px)}
 <!-- ============ TRAMO 5 · EL PETRÓLEO ============ -->
 <section class="stop paso vm" style="--x:5;--y:7" data-tramo="5" data-md="6264" data-oil="0.15" data-sec="7 · Resultados" data-det="El test: 331 pozos nuevos">
   <div class="kicker rev">7 · Modelo final · Test</div>
-  <h2 class="rev d1">Llegué al petróleo: menos error y <b>sin sesgo</b>; la curva tipo promete 12% de más</h2>
+  <h2 class="rev d1">Llegué al petróleo: menos error y <b>poco sesgo</b>; la curva tipo promete 12% de más</h2>
   <div class="grid g32" style="align-items:start">
     <div class="card rev d2">
       <table class="t">
@@ -414,7 +414,7 @@ body.en-portada #guia{opacity:0;transform:translateY(20px)}
       <div class="card rev d4" style="border-left:5px solid var(--ambar)"><span class="pill">Operadoras chicas · 15% del test</span><div class="num">0,57 <small>RMSE · sesgo −26%</small></div><p class="chico">Subestima y el rango es más ancho (4,2×). Usarlo como referencia, no como número para la evaluación.</p></div>
     </div>
   </div>
-  <aside class="nota">El valor del modelo para la operadora no es solo ordenar: es una estimación sin sesgo para la evaluación económica, donde la curva tipo promete 12% de más. Y saber dónde no confiar: operadoras chicas.</aside>
+  <aside class="nota">El valor del modelo para la operadora no es solo ordenar: es una estimación con poco sesgo para la evaluación económica, donde la curva tipo promete 12% de más. Y saber dónde no confiar: operadoras chicas.</aside>
 </section>
 
 <!-- ============ TRAMO 6 · VUELTA A SUPERFICIE ============ -->
@@ -461,7 +461,7 @@ body.en-portada #guia{opacity:0;transform:translateY(20px)}
   <div class="kicker rev">9 · Conclusiones</div>
   <h2 class="rev d1">Lo que llega a superficie</h2>
   <div class="grid g2">
-    <div class="card rev d2"><span class="pill oro">1</span><p>Se puede estimar el primer año de un pozo <b>antes de fracturarlo</b> con un error típico de 24% y sin sesgo, mejor que la curva tipo en error y en sesgo.</p></div>
+    <div class="card rev d2"><span class="pill oro">1</span><p>Se puede estimar el primer año de un pozo <b>antes de fracturarlo</b> con un error típico de 24% y poco sesgo, mejor que la curva tipo en error y en sesgo.</p></div>
     <div class="card rev d2"><span class="pill oro">2</span><p>El largo de la rama, la ubicación y la intensidad de la fractura explican casi todo lo que se puede predecir. El resto es <b>información que no existe</b> al decidir.</p></div>
     <div class="card rev d3"><span class="pill oro">3</span><p>Validar en el tiempo fue clave: el diseño cambia año a año y mezclar los datos promete el triple de lo que se consigue.</p></div>
     <div class="card rev d3"><span class="pill oro">4</span><p><b>Recomendación:</b> usar el P50 en la evaluación económica y el rango P10–P90 para el riesgo, con cautela en operadoras chicas, y reentrenar a medida que llegan datos.</p></div>
