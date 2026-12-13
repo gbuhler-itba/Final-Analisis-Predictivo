@@ -2,6 +2,10 @@
 
 Examen final de Análisis Predictivo (ITBA).
 
+- **[Presentación interactiva](https://gbuhler-itba.github.io/Final-Analisis-Predictivo/presentacion/)** (se avanza con la rueda del mouse o las flechas)
+- **[Presentación en PDF](https://gbuhler-itba.github.io/Final-Analisis-Predictivo/presentacion/presentacion.pdf)**
+- **[Mapa interactivo de los pozos](https://gbuhler-itba.github.io/Final-Analisis-Predictivo/mapa_pozos.html)**
+
 El modelo predice el **petróleo acumulado en los primeros 12 meses** de un pozo horizontal de Vaca Muerta **antes de fracturarlo**, a partir del diseño de la fractura y la ubicación. Además de la predicción central (P50), entrega un rango pesimista / optimista (P10 / P90).
 
 **Para qué sirve:** ayudar al equipo de planeamiento de una operadora a ordenar las locaciones del plan anual y a definir qué producción asumir en la evaluación económica de cada pozo.
